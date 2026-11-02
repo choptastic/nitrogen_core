@@ -645,6 +645,14 @@
 -record(lightbox, {?ELEMENT_BASE(element_lightbox),
         body=[]                 :: body()
     }).
+-record(gallery, {?ELEMENT_BASE(element_gallery),
+        images=[]               :: [url() | {url(), url()}],
+        list_overflow=scroll    :: wrap | scroll | none,
+        alt=""                  :: text(),
+        big_class=""            :: class() | [class()],
+        thumb_class=""          :: class() | [class()],
+        thumb_list_wrapper_class="" :: class() | [class()]
+    }).
 -record(table, {?ELEMENT_BASE(element_table),
         rows                    :: body(),
         border = 0              :: integer(),

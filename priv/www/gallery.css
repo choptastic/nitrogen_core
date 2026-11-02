@@ -1,0 +1,157 @@
+/*
+ * #gallery{} — element styling only.
+ *
+ * No framework rules and no site prefixes live here: pages pass their own
+ * classes through class / big_class / thumb_class / thumb_list_wrapper_class.
+ */
+
+.gallery {
+    display: block;
+    position: relative;
+}
+
+/* ---- big image ---------------------------------------------------------- */
+
+.gallery_stage {
+    position: relative;
+    display: block;
+    background: #eceff3;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery_stage > .gallery_image {
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery_image {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+.gallery_nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(13, 17, 23, 0.62);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 140ms ease-out, background 140ms ease-out;
+}
+
+.gallery_stage:hover .gallery_nav,
+.gallery_nav:focus-visible {
+    opacity: 1;
+}
+
+.gallery_nav:hover { background: rgba(13, 17, 23, 0.85); }
+.gallery_nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.gallery_nav_prev { left: 0.75rem; }
+.gallery_nav_next { right: 0.75rem; }
+
+/* ---- thumbnails --------------------------------------------------------- */
+
+.gallery_thumbs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-bottom: 0.25rem;
+}
+
+/* long lists: the page picks the behaviour through list_overflow */
+.gallery_thumbs_scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.gallery_thumbs_wrap {
+    flex-wrap: wrap;
+}
+
+/* "none" leaves wrapping and overflow to the browser's defaults */
+.gallery_thumbs_none {
+    flex-wrap: initial;
+}
+
+.gallery_thumb {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    line-height: 0;
+    opacity: 0.75;
+    transition: opacity 140ms ease-out, border-color 140ms ease-out;
+}
+
+.gallery_thumb:hover { opacity: 1; }
+
+.gallery_thumb_active {
+    border-color: currentColor;
+    opacity: 1;
+}
+
+.gallery_thumb:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.gallery_thumb_image {
+    display: block;
+    width: 96px;
+    height: auto;
+}
+
+/* ---- enlarged image ------------------------------------------------------
+   The overlay itself is Nitrogen's #lightbox{}; this only styles its content. */
+
+.gallery_lightbox_body {
+    position: relative;
+    display: inline-block;
+    max-width: 92vw;
+}
+
+.gallery_lightbox_image {
+    display: block;
+    max-width: 92vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+}
+
+.gallery_lightbox_close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border: 0;
+    border-radius: 3px;
+    background: rgba(13, 17, 23, 0.75);
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+    .gallery_thumb_image { width: 72px; }
+    .gallery_nav { opacity: 1; }
+}
+
+@media print {
+    .gallery_thumbs,
+    .gallery_nav,
+    .gallery_lightbox { display: none !important; }
+}

@@ -1,0 +1,108 @@
+/*
+ * #map{} - the map element's styling only.
+ *
+ * Neutral by default: the page passes colours and shapes through its own
+ * classes (class= on #map{}, and the location bodies are whatever the page
+ * puts in label_body / hover_body / full_body).
+ */
+
+.map {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.map_stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.map_stage.map_error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #f4f5f7;
+    color: #5b6472;
+    font: 400 0.875rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: center;
+}
+
+/* ---- markers (open_street_maps builds a divIcon per location) ----------- */
+
+.map_pin {
+    background: none;
+    border: 0;
+}
+
+.map_pin > span {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: #0d0f11;
+    color: #fff;
+    font: 600 0.75rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.map_pin_dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 50%;
+    background: #eb1e25;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+/* ---- hover and expanded states ----------------------------------------- */
+
+.map_tooltip.leaflet-tooltip {
+    padding: 0.5rem 0.6rem;
+    border: 0;
+    border-radius: 8px;
+    background: #0d0f11;
+    color: #fff;
+    font: 400 0.8125rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.map_tooltip.leaflet-tooltip::before {
+    border-top-color: #0d0f11;
+}
+
+.map_popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.map_popup .leaflet-popup-content {
+    margin: 0.85rem 0.95rem;
+    font: 400 0.875rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.map_popup .leaflet-popup-tip {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- apple maps callout ------------------------------------------------- */
+
+.map_callout {
+    padding: 0.6rem 0.7rem;
+    font: 400 0.875rem/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---- print -------------------------------------------------------------- */
+
+@media print {
+    .map {
+        break-inside: avoid;
+    }
+    .map_stage {
+        height: 260px;
+    }
+}

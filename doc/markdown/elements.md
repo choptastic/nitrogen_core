@@ -99,6 +99,7 @@
 - [QR Codes](qr.md)
 - [Wizard](wizard.md)
 - [Mermaid Charts](mermaid.md)
+- [Maps](map.md)
 
 ## See Also
 

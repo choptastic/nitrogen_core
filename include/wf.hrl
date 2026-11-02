@@ -645,6 +645,29 @@
 -record(lightbox, {?ELEMENT_BASE(element_lightbox),
         body=[]                 :: body()
     }).
+-record(map_location, {
+        provider = open_street_maps :: atom(),
+        coords                  :: {number(), number()} | undefined,
+        address = ""            :: text(),
+        label_text = ""         :: text(),
+        label_body = []         :: text() | body(),
+        hover_text = ""         :: text(),
+        hover_body = []         :: text() | body(),
+        full_text = ""          :: text(),
+        full_body = []          :: text() | body(),
+        postback                :: term(),
+        api_key = ""            :: text()
+    }).
+-record(map, {?ELEMENT_BASE(element_map),
+        tag                     :: term(),
+        provider = open_street_maps :: atom(),
+        provider_url            :: text() | undefined,
+        api_key = ""            :: text(),
+        center = {0.0, 0.0}     :: {number(), number()} | undefined,
+        zoom = 2                :: number(),
+        height = "420px"        :: text(),
+        locations = []          :: [#map_location{}]
+    }).
 -record(gallery, {?ELEMENT_BASE(element_gallery),
         images=[]               :: [url() | {url(), url()}],
         list_overflow=scroll    :: wrap | scroll | none,

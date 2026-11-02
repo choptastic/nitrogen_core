@@ -147,7 +147,6 @@ map.fit([{lat: 43.0, lng: -88.0}]);
 ### See Also
 
 - [base element](./element_base.md)
-- [lightbox](./lightbox.md)
 - [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 - [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript)
 - [Bing Maps V8](https://learn.microsoft.com/en-us/bingmaps/v8-web-control/)

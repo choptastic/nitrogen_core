@@ -100,6 +100,7 @@
 - [Wizard](wizard.md)
 - [Mermaid Charts](mermaid.md)
 - [Maps](map.md)
+- [Gallery](gallery.md)
 
 ## See Also
 

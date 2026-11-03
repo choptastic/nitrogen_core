@@ -281,6 +281,50 @@ default of which for Nitrogen can be seen here:
 
 ## Additional Configuration
 
+### Sessions with canister
+
+  Nitrogen keeps sessions in ETS by default. For a cluster - or to keep
+  sessions across a restart - use [canister](https://github.com/nitrogen/canister),
+  which replicates sessions between nodes and canister: is listed in
+  `nitrogen_core`'s dependencies, so no extra dependency is needed.
+
+  Configure it under its own application key in `etc/app.config`:
+
+```erlang
+{canister, [
+    %% Nodes to connect to on startup.
+    {default_cluster, ['can_1@127.0.0.1', 'can_2@127.0.0.1']},
+
+    %% How long a session survives without activity, in minutes.
+    {session_timeout, 20},
+
+    %% How often the cleaner runs, and how much random jitter to add to it
+    %% (both in minutes) so nodes do not all clean at the same time.
+    {clear_interval, 60},
+    {interval_jitter, 5},
+
+    %% How long to keep a timed-out session's record around, in minutes,
+    %% in case a netsplit reconnects.
+    {grace_period, 60},
+
+    %% Timeout for asking another node for a session, in milliseconds.
+    {remote_timeout, 2000},
+
+    %% How often (seconds) to look for canister nodes on the cluster.
+    {node_interval, 8}
+]}.
+```
+
+  Note that `session_timeout` is also read from the `nitrogen` and
+  `nitrogen_core` application configs, so an existing `session_timeout` keeps
+  working; canister's own value wins when both are set.
+
+  Start it before the application (or list it in `nitrogen_website.app.src`):
+
+```erlang
+application:ensure_all_started(canister).
+```
+
 ### Smart Extensions
 
    See [Smart Extensions Documentation](smart_extension.md)

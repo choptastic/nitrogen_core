@@ -1,0 +1,19 @@
+{
+  "name": "nitrogen-tiptap",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build inputs for nitrogen_core's #tiptap{} element (bundled into priv/www/tiptap.js)",
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.32.2",
+    "@tiptap/markdown": "3.32.2",
+    "@tiptap/pm": "3.32.2",
+    "@tiptap/starter-kit": "3.32.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

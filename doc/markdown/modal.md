@@ -1,4 +1,4 @@
-<!-- dash: #confirm | Event | ###:Section -->
+<!-- dash: #modal | Action | ###:Section -->
 
 ## Modal Action - `#modal{}`
 
@@ -22,9 +22,11 @@ wf:wire(#modal{
 
 ### Attributes
 
-- `text` (string) - The text of the confirm box.
+- `id` (id) - Optional id, so the modal can be targeted by other actions.
 
-- `body` (elements) - The body of the confirm box.
+- `text` (string) - The text of the modal.
+
+- `body` (elements) - The body of the modal.
 
 - `title_text` (string) - The text of title box of the popped up modal.
   Typically, if this is specified, `title_body` would be left blank.
@@ -50,6 +52,9 @@ wf:wire(#modal{
 - `close_body` (elements) - The body of the "Close" button, if visible.
   Typically, if this is specified, `close_text` will be left blank.
 
+- `options` (term) - Passed through to the modal handler, for handlers that
+  take their own options.
+
 ### Callbacks
 
 #### `event(Tag)`
@@ -67,9 +72,8 @@ While there is a `modal_action.erl` file, it's just calling functions in
 
 ### See Also
 
-- [base element](./action_base.md)
-- [modal action](modal.md)
+- [base action](./action_base.md)
 - [prompt action](prompt.md)
 - [alert action](./alert.md)
 - [modal handler](modal_handler.md)
-- [External: `window.confrm()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm)
+

@@ -101,6 +101,10 @@
 - [Mermaid Charts](mermaid.md)
 - [Maps](map.md)
 - [Gallery](gallery.md)
+- [Google Chart](google_chart.md)
+- [Tiptap Editor](tiptap.md)
+- [Upload](upload.md)
+- [Function (render-time body)](function_el.md)
 
 ## See Also
 

@@ -2,8 +2,27 @@
 
 # Nitrogen Function Reference/API
 
-<!-- start_contents -->
-<!-- end_contents -->
+## Contents
+
+- [Live Page Updates](#live-page-updates)
+- [Convenience Functions](#convenience-functions)
+- [Event Wiring](#event-wiring)
+- [Asynchronous Page Updates (Comet, Continuations)](#asynchronous-page-updates-comet-continuations)
+- [Caching](#caching)
+- [Redirect](#redirect)
+- [Session State](#session-state)
+- [Page State](#page-state)
+- [Authentication and Authorization](#authentication-and-authorization)
+- [Web Request and Response](#web-request-and-response)
+- [Cookies](#cookies)
+- [HTTP Headers](#http-headers)
+- [Serialization](#serialization)
+- [Logging](#logging)
+- [Configuration](#configuration)
+- [Macros](#macros)
+
+
+<a name="live-page-updates"></a>
 
 ## Live Page Updates
 
@@ -75,6 +94,8 @@ priority.
 - <a name="wf_flash"></a>`wf:flash(Elements) -> ok`
 
   Insert the Nitrogen Elements as a new flash message.
+
+<a name="convenience-functions"></a>
 
 ## Convenience Functions
 
@@ -246,6 +267,8 @@ priority.
 
 ```
 
+<a name="event-wiring"></a>
+
 ## Event Wiring
 
 - <a name="wf_wire"></a>`wf:wire(Actions) -> ok`
@@ -304,6 +327,8 @@ priority.
   results at the specified interval, with a timeout setting. so See
   [continuations example](http://nitrogenproject.com/demos/continuations) for
   usage.
+
+<a name="asynchronous-page-updates-comet-continuations"></a>
 
 ## Asynchronous Page Updates (Comet, Continuations)
 
@@ -403,6 +428,8 @@ comet_function() ->
   end.
 ```
 
+<a name="caching"></a>
+
 ## Caching
 
 - <a name="wf_cache"></a>`wf:cache(Key, TTL, Fun) -> Value`
@@ -451,6 +478,8 @@ comet_function() ->
   The return value for this is `{ok, HTML}` with the side effect that any of
   the captured actions will be wired accordingly.
 
+<a name="redirect"></a>
+
 ## Redirect
 
 - <a name="wf_redirect"></a>`wf:redirect(URL) -> ok`
@@ -476,6 +505,8 @@ comet_function() ->
   to the `PostLoginURL` provided to `wf:redirect_to_login(URL, PostLoginURL)`
   If the user came to the page for some other reason, then the user is
   redirected to the provided `DefaultURL`.
+
+<a name="session-state"></a>
 
 ## Session State
 
@@ -505,6 +536,8 @@ comet_function() ->
 
   Clear session state, page state, identity, and roles.
 
+<a name="page-state"></a>
+
 ## Page State
 
 - <a name="wf_state"></a>`wf:state(Key) -> Value`
@@ -527,6 +560,8 @@ comet_function() ->
 - <a name="wf_clear_state"></a>`wf:clear_state() -> ok`
 
   Clear a user's page state.
+
+<a name="authentication-and-authorization"></a>
 
 ## Authentication and Authorization
 
@@ -554,6 +589,8 @@ comet_function() ->
 - <a name="wf_clear_roles"></a>`wf:clear_roles() -> ok`
 
   Remove the user from all roles.
+
+<a name="web-request-and-response"></a>
 
 ## Web Request and Response
 
@@ -772,6 +809,8 @@ Returns something like:
   and if any of them match the connected IP, then return the IP address from
   the `ForwardedHeader`.
 
+<a name="cookies"></a>
+
 ## Cookies
 
 - <a name="wf_cookies"></a>`wf:cookies() -> [{AtomKey, StringValue}, ...].`
@@ -824,6 +863,8 @@ Returns something like:
   Get the value of the nonce in the current context. See [Content
   Security Policy](csp.md) for more information.
 
+<a name="http-headers"></a>
+
 ## HTTP Headers
 
 - <a name="wf_headers"></a>`wf:headers() -> [{AtomKey, StringValue}, ...]`
@@ -842,6 +883,8 @@ Returns something like:
 
   Set an HTTP header during the next response.
 
+<a name="serialization"></a>
+
 ## Serialization
 
 - <a name="wf_pickle"></a>`wf:pickle(Term) -> PickledBinary`
@@ -858,6 +901,8 @@ Returns something like:
   if the term was pickled more than `SecondsToLive` second
   ago. Returns the `Term` if it is still 'fresh' or the atom
   `'undefined'`.
+
+<a name="logging"></a>
 
 ## Logging
 
@@ -903,6 +948,8 @@ Returns something like:
 
   Same as `wf:secret(Key, undefined)`
 
+<a name="configuration"></a>
+
 ## Configuration
 
 - <a name="wf_config"></a>`wf:config(Key) -> Term`
@@ -914,9 +961,11 @@ Returns something like:
   Get the Nitrogen configuration setting under the specified Key. If
   not set, then return DefaultValue.
 
+<a name="macros"></a>
+
 ## Macros
 
-- `?WF_IF(Term, IfTrue, IfFalse)`
+- <a name="wf_if"></a>`?WF_IF
 
   This is a ternary `if`. Basically, it's just a convenience macro that roughly
   simulates this case statement:
@@ -928,11 +977,11 @@ Returns something like:
   end.
   ```
 
-- `?WF_IF(Term, IfTrue)`
+- <a name="wf_if"></a>`?WF_IF
 
   This is equivilant to `?WF_IF(Term, IfTrue, "")`
 
-- `?WF_SAFE(Term, Default)`
+- <a name="wf_safe"></a>`?WF_SAFE
 
   This is effective just a wrapper around a `try-catch` block and is typically
   used to wrap simple conversion functions. Basically, if there is an error
@@ -943,15 +992,15 @@ Returns something like:
   keyword instead, but as of Erlang 26, this still needs to be enabled with
   compiler options.
 
-- `?WF_SAFE(Term)`
+- <a name="wf_safe"></a>`?WF_SAFE
 
   This is equivilant to `?WF_SAFE(Term, undefined)`
 
-- `?WF_BLANK(Term)`
+- <a name="wf_blank"></a>`?WF_BLANK
 
-- `?IS_STRING(Term)`
+- <a name="is_string"></a>`?IS_STRING
 
-- `?WF_EXTEND(OrigRec, NewRec, Module, Fields)`
+- <a name="wf_extend"></a>`?WF_EXTEND
 
   This uses the [rekt](https://github.com/nitrogen/rekt) tool to extend a
   Nitrogen element or action. For example, to create a new element called

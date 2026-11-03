@@ -43,9 +43,20 @@
 - [Effect](effect.md)
 - [Add Class](add_class.md) | [Remove Class](remove_class.md)
 
+## Wiring and Validation
+
+- [Wire](wire.md)
+- [Buttonize](buttonize.md)
+- [Validation Error](validation_error.md)
+
+## Cookies
+
+- [Set Cookie](set_cookie.md)
+
 ## Feedback and Debugging
 
 - [Modal](modal.md)
+- [Prompt](prompt.md)
 - [Alert](alert.md)
 - [Confirm](confirm.md)
 - [Browser Console Log](console_log.md)

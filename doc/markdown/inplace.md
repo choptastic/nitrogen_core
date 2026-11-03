@@ -40,6 +40,29 @@
 
    * `delegate` (Atom) - Name of the module to call inplace_event(Tag, Value).
 
+   * `hover_text` (string) - Tooltip shown while hovering the view element.
+     Defaults to `"Click to edit"`.
+
+   * `replace_id` (term) - The token inside `view`/`edit` that is replaced with
+     the element's generated id. Defaults to `'##'`.
+
+   * `replace_value` (term) - The token inside `view`/`edit` that is replaced
+     with the current value. Defaults to `'$$'`.
+
+   `view` and `edit` accept an element, a list of elements, **or a fun of
+   arity 2** `fun(ID, Value) -> body()`. The fun form is the escape hatch for a
+   view or editor that needs the element's id or its current value in more than
+   one place:
+
+```erlang
+#inplace{
+    tag=name,
+    text="Jesse",
+    view=fun(Id, Val) -> #span{id=Id, text=Val} end,
+    edit=fun(Id, Val) -> #textbox{id=Id, text=Val} end
+}
+```
+
 ### Callbacks
 
  *  inplace_event(Tag, Value) :: Called when the user presses the OK button.

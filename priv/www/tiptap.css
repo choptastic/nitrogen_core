@@ -1,0 +1,156 @@
+/*
+ * #tiptap{} — editor chrome.
+ *
+ * Deliberately neutral: the element ships a usable default, and pages that
+ * want their own look override these classes. Sizes are in em so the editor
+ * follows the surrounding text.
+ */
+
+.tiptap {
+    border: 1px solid #c9ced6;
+    border-radius: 4px;
+    background: #ffffff;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tiptap_toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border-bottom: 1px solid #dfe2ea;
+    background: #f7f8fa;
+}
+
+.tiptap_button {
+    min-width: 2em;
+    padding: 3px 7px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #31363f;
+    font: inherit;
+    font-size: 0.92em;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.tiptap_button:hover {
+    background: #e8ecf2;
+    border-color: #d3d8e0;
+}
+
+.tiptap_button_active {
+    background: #dbe4f0;
+    border-color: #b9c6d8;
+}
+
+.tiptap_button:focus-visible {
+    outline: 2px solid #4a78b5;
+    outline-offset: 1px;
+}
+
+.tiptap_surface {
+    padding: 10px 12px;
+    min-height: 8em;
+    max-height: 32em;
+    overflow-y: auto;
+    cursor: text;
+}
+
+.tiptap_surface .tiptap_content {
+    outline: none;
+    min-height: 7em;
+}
+
+.tiptap_surface .tiptap_content > *:first-child {
+    margin-top: 0;
+}
+
+.tiptap_content p {
+    margin: 0 0 0.65em;
+}
+
+.tiptap_content h2 {
+    margin: 0.8em 0 0.4em;
+    font-size: 1.35em;
+}
+
+.tiptap_content h3 {
+    margin: 0.7em 0 0.35em;
+    font-size: 1.15em;
+}
+
+.tiptap_content ul,
+.tiptap_content ol {
+    margin: 0 0 0.65em 1.4em;
+    padding: 0;
+}
+
+.tiptap_content blockquote {
+    margin: 0 0 0.65em;
+    padding-left: 0.8em;
+    border-left: 3px solid #d3d8e0;
+    color: #4a5058;
+}
+
+.tiptap_content pre {
+    margin: 0 0 0.65em;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border-radius: 3px;
+    background: #f2f4f7;
+    font-size: 0.9em;
+}
+
+.tiptap_content code {
+    padding: 1px 3px;
+    border-radius: 2px;
+    background: #f2f4f7;
+    font-size: 0.92em;
+}
+
+.tiptap_content pre code {
+    padding: 0;
+    background: none;
+}
+
+.tiptap_content hr {
+    margin: 0.9em 0;
+    border: 0;
+    border-top: 1px solid #dfe2ea;
+}
+
+.tiptap_content a {
+    color: #2b6cb0;
+    text-decoration: underline;
+}
+
+.tiptap--html .tiptap_toolbar::after {
+    content: "HTML";
+    margin-left: auto;
+    padding: 2px 6px;
+    color: #6b7280;
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+}
+
+.tiptap--markdown .tiptap_toolbar::after {
+    content: "Markdown";
+    margin-left: auto;
+    padding: 2px 6px;
+    color: #6b7280;
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+}
+
+/* Placeholder text, supplied by the Placeholder extension. */
+.tiptap_content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: #9aa1ab;
+    pointer-events: none;
+}

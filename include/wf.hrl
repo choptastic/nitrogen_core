@@ -470,6 +470,19 @@
         html_name               :: html_name(),
         disabled=false          :: boolean()
     }).
+-record(tiptap, {?ELEMENT_BASE(element_tiptap),
+        %% Initial document, written in the same format the field posts.
+        text=""                 :: text(),
+        %% What the hidden field carries to the server: markdown or html.
+        format=markdown         :: markdown | html,
+        placeholder=""          :: text(),
+        %% Height of the editing surface.
+        height="12em"           :: text(),
+        editable=true           :: boolean(),
+        %% default = full toolbar, minimal = bold/italic/link, none = no
+        %% toolbar, or a list of command atoms (see element_tiptap docs).
+        toolbar=default         :: default | minimal | none | [atom()]
+    }).
 -record(textarea, {?ELEMENT_BASE(element_textarea),
         text=""                 :: text(),
         placeholder=""          :: text(),

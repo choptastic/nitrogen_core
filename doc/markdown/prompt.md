@@ -1,129 +1,140 @@
-<!-- dash: #confirm | Event | ###:Section -->
+<!-- dash: #prompt | Action | ###:Section -->
 
 ## Prompt Action - `#prompt{}`
 
-This action tells Nitrogen to trigger a confirmation box, and can be executed
-either as a standard Javascript confirm box or as an "enhanced" box (using
-Nitrogen's `#modal{}` action.
+Asks the user for a value (or a handful of values) before continuing. It comes
+in two shapes:
 
-### Standard Single Field Usage
+- `basic=true` - a plain JavaScript `window.prompt()`. One field, no styling,
+  and script execution halts while it is on screen.
+- the default - a [`#modal{}`](modal.md) containing a
+  [`#quickform{}`](quickform.md). Any number of fields, styled by the site, and
+  the modal handler's own look and feel.
 
-This standard usage is a shortcut for the [`#modal{}`](modal.md) action with an
-"OK" button (and a insteaad of "Close", it says "Cancel" to match the behavior
-of `window.prompt()`). Because it is an expanded `#modal{}`, it will use
-whatever you've configured with the [modal_handler](modal_handler.md) if you've
-customized that).
+Either way, when the user confirms, Nitrogen calls `prompt_event/2` on the page
+(or on `delegate`) with the tag and the values.
+
+### Basic usage
 
 ```erlang
-wf:wire(#confirm{
-    title_text="Your name",
-    text="Tell us your name to continue",
-    default="Sarah Connor",
-    ok_text="Continue",
-    close_text="Cancel",
-    postback=continue,
+wf:wire(ask_name, #prompt{
+    text="What is your name?",
+    default="Leeloo Dallas Multipass",
+    tag=ask_name,
+    basic=true
 })
 ```
 
-### Advanced (multi-field) Usage
-
-The `#prompt` action also has the ability to ask for multiple fields/form
-controls. This takes the `fields` and `default` attributes and plugs the values
-into a [`#quickform{}`](quickform.md) element's `fields` and `data` fields
-respectively. This looks like this:
-
-````erlang
-Data = [{first_name, "Sonya"},
-        {last_name, "Blade"},
-        {govid, "MK8675309"}],
-
-wf:wire(#confirm{
-    title_text="Your information",
-    text="Tell us everything about you",
-    fields=[
-        {first_name, "First Name"},
-        {last_name, "Last Name"},
-        {govid, "Government ID Number"}
-    ],
-    default=Data,
-    ok_text="Continue",
-    close_text="Cancel",
-    postback=continue,
-}).
-
-### Basic Usage
-
-The basic usage will trigger a JavaScript
-[`confirm()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm)
-box (with OK and Cancel buttons)
+and in the page:
 
 ```erlang
-wf:wire(#confirm{
-    text="What is your name?",
-    default="Leeloo Dallas Multipass",
-    postback=continue,
-    basic=true
-})
-````
+prompt_event(ask_name, Values) ->
+    %% basic prompts have one generated field id
+    Name = hd(Values),
+    wf:update(greeting, #p{text="Hello " ++ wf:to_list(Name)}),
+    true.
+```
 
-It's important to note that because this "basic" approach relies on the
-JavaScript `window.prompt()`, that JavaScript execution halts while the popup
-is visible.
+With `basic=true` the only field is Nitrogen's own generated id, so for
+anything you need to read by name use the modal form below.
+
+### Modal usage (one field)
+
+```erlang
+wf:wire(ask_name, #prompt{
+    title_text="Your name",
+    text="Tell us your name to continue",
+    fields=[{name, "Name"}],
+    default=[{name, "Sarah Connor"}],
+    ok_text="Continue",
+    tag=ask_name
+}).
+```
+
+```erlang
+prompt_event(ask_name, Values) ->
+    Name = proplists:get_value(name, Values),
+    ...
+    true.
+```
+
+### Modal usage (several fields)
+
+```erlang
+Fields = [
+    {first_name, "First Name"},
+    {last_name, "Last Name"},
+    {email, "Email"}
+],
+Defaults = [{first_name, "Sonya"}, {last_name, "Blade"}, {email, ""}],
+
+wf:wire(ask_user, #prompt{
+    title_text="Your information",
+    text="Tell us a little about yourself",
+    fields=Fields,
+    default=Defaults,
+    ok_text="Continue",
+    tag=ask_user
+}).
+```
+
+`fields` is processed exactly like the `fields` attribute of
+[`#quickform{}`](quickform.md), and `default` like its `data` attribute.
+
+### The callback
+
+```erlang
+prompt_event(Tag, Values) -> true | false | {false, Reason}.
+```
+
+- `Tag` is the `tag` attribute.
+- `Values` is a proplist of `{FieldId, Value}` for every field in the form
+  (in the `basic` case, the single generated field).
+- Return `true` to close the modal, `false` to leave it open with no message,
+  or `{false, Reason}` to leave it open and show `Reason` in an alert - the
+  usual way to say "that email is already taken" without losing the input.
+
+Returning anything else leaves the modal open.
 
 ### Attributes
 
-- `basic` (boolean) - If `true`, this will issue a javascript
-  `window.confirm()` call.
+- `tag` (term) - identifies the prompt in `prompt_event/2`.
+- `basic` (boolean) - use `window.prompt()` instead of a modal (default
+  `false`).
+- `fields` (list) - the fields to ask for, in `#quickform{}` form.
+- `default` (string or list) - the default value(s); a string for `basic`, a
+  proplist/quickform-style list for the modal form.
+- `delegate` (module) - the module that receives `prompt_event/2`. Defaults to
+  the page module.
+- `vessel` (id) - restrict the postback to that container (see
+  [Vessels](vessel.md)).
+- `text` (text), `body` (elements) - the prompt's message.
+- `title_text` (text), `title_body` (elements) - the modal's title.
+- `ok_text` (text), `ok_body` (elements) - the confirm button. Defaults to
+  `"OK"` when neither is given.
+- `close_text` (text), `close_body` (elements) - the cancel button. Defaults to
+  `"Cancel"`, to match `window.prompt()`.
+- `buttons` (list) - extra or replacement buttons: `#button{}` elements, or
+  `{Text, Tag}` / `{Text, Tag, Delegate}` shortcuts. When you supply your own
+  buttons and no `tag`, no default OK button is created.
+- `show_close_button` (boolean) - show the modal's close (default `true`).
+- `options` (term) - passed to the modal handler.
 
-- `text` (string) - The text of the confirm box.
+### Notes
 
-- `body` (elements) - The body of the confirm box.
-
-- `title_text` (string) - The text of title box of the popped up modal.
-  Typically, if this is specified, `title_body` would be left blank.
-
-- `title_body` (elements) - The body of the title box of the popped up modal.
-  Typically, if this is specified `title_text` would be left blank.
-
-- `ok_text` (string) - The text of the "OK" button.
-
-- `ok_body` (elements) - The body of the "OK" button.
-
-- `postback` (Erlang term) - If 'ok' is clicked, Nitrogen will issue a postback
-  with this term assigned to this attribute. If `postback` is `undefined`,
-  there will be no "OK" button created by default. Instead, it expects that
-  you've defined the `buttons` attribute.
-
-- `fields` (list of field details) - For a multi-field setup, the `fields`
-  attribute will be processed the same as the `fields` attribute of the
-  [`#quickform{}`](quickform.md) element.
-
-- `default` (String or list of default values) - For a single-field use, this
-  should just be a string. For a multi-field use, this will follow the same
-  processing rules as the [`#quickform{}`](quickform.md) element's `data` attribute.
-
-- `buttons` (list of [`#button{}`](button.md) elements or button shortcut
-  tuples) - While the attributes above are generally sufficient for most uses,
-  sometimes you want more granular control over the buttons. In that case, the
-  `buttons` attribute allows you to modify the buttons, or add as many buttons as
-  you like. The value assigned to the `buttons` attribute should be a list, with
-  each item in the list being either a `#button{}` element, or a shortcut tuple
-  of `{Text, Postback}` or `{Text, Postback, Delegate}`. This list can also be a
-  _mix_ of Nitrogen elements and shortcut tuples.
-
-### Callbacks
-
-#### `event(Tag)`
-
-When the user clicks the OK button, Nitrogen calls the `event(Tag)`, where
-`Tag` is the content of the `postback` attribute.
+- The modal form is a `#modal{}` underneath, so `modal_handler` configuration
+  applies to it.
+- The prompt's values are checked only by what you do in `prompt_event/2`;
+  there is no per-field validator support here. Return `{false, Reason}` when
+  the input is not acceptable.
+- Because a prompt is a postback of its own, `wf:q/1` inside
+  `prompt_event/2` sees the prompt's fields, not the page form's.
 
 ### See Also
 
-- [base element](./action_base.md)
-- [modal action](modal.md)
-- [confirm action](confirm.md)
-- [alert action](./alert.md)
+- [`#confirm{}`](confirm.md)
+- [`#modal{}`](modal.md)
+- [`#quickform{}`](quickform.md)
 - [modal handler](modal_handler.md)
-- [quickform element](quickform.md)
-- [External: `window.prompt()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm)
+- [base action](action_base.md)
+- [External: `window.prompt()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt)

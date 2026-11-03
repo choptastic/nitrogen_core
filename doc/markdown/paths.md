@@ -4,8 +4,9 @@
 
 ## Overview
 
-Nitrogen 2.x allows you to reference element paths using jQuery
-selectors. These selectors can be used in three contexts:
+Nitrogen paths are **CSS selectors**, extended with two short-hand tokens
+that Nitrogen itself understands (`##element` and `me`). These selectors can
+be used in three contexts:
 
 - As the target (first parameter) of `wf:wire/2`,
   `wf:update/2`, `wf:insert_top/2`,
@@ -28,11 +29,17 @@ reference those elements in predictable ways.
 ## How Are Paths Matched?
 
 The `objs(Path, Anchor)` function is used to match selectors on the
-client. This is defined in `nitrogen.js`, and returns a jQuery
-object containing all of the elements that match the selector
-provided under `Path`, potentially in close proximity to the
-selector provided under `Anchor`. If `Anchor` is not provided, then
-the anchor set by `Nitrogen.$anchor(Anchor, Target)` is used.
+client. This is defined in `nitrogen.js`, and returns a collection of
+the elements that match the selector provided under `Path`, potentially
+in close proximity to the selector provided under `Anchor`. If `Anchor`
+is not provided, then the anchor set by
+`Nitrogen.$anchor(Anchor, Target)` is used.
+
+The *language* is CSS: the same selectors you would pass to
+`querySelectorAll`. Nitrogen resolves them with `Nitrogen.jq`, which is
+jQuery unless the application has replaced it (see [Custom Javascript](js_custom.md) and [`#script{}`](script.md)), and returns whatever that engine
+returns, so `objs(...).length`, `.get(0)`, `.find(...)` and friends work
+as they always have.
 
 `Nitrogen.$anchor/2` is automatically called by Nitrogen before each
 action is rendered. The `Anchor` value is set to the uniquely
@@ -113,9 +120,20 @@ A shortcut for referring to a Nitrogen element when you specify a
 string path. Because of the way Nitrogen uses class names to tag
 elements, this is the same as specifying `.wfid_element`.
 
-## jQuery Selectors
+## CSS Selectors
 
-Selectors and descriptions below are pulled directly from the [jQuery Selectors Documentation](http://api.jquery.com/category/selectors/).
+The selectors below are standard CSS selectors (the descriptions are adapted
+from the [jQuery Selectors Documentation](http://api.jquery.com/category/selectors/)).
+
+Because paths are CSS, everything the browser understands works: element, class
+and id selectors, attribute selectors, combinators (`a > b`, `a + b`), and the
+structural pseudo-classes (`:first-child`, `:nth-child()`, `:not()`).
+
+**jQuery-only extensions are not part of the path language.** Selectors such as
+`:visible`, `:hidden`, `:animated`, `:first`, `:last`, `:eq()`, `:contains()`
+and `:has()` only exist inside jQuery; they work while jQuery is the active
+engine and will not work with a replacement engine. Do not build a page's
+behaviour on them - use a class or a `data-` attribute instead.
 
 ### Selector: \*
 

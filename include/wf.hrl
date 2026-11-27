@@ -16,6 +16,9 @@
 -define(WF_PROFILE(Tag, Cmd, To), wf:profile(Tag, fun() -> Cmd end, To)).
 -define(WF_PROFILE(Tag, Cmd), wf:profile(Tag, fun() -> Cmd end)).
 -define(WF_PROFILE(Cmd), ?WF_PROFILE(??Cmd, Cmd)).
+-define(WF_PAGE, (wf:page_module())).
+-define(WF_MOD, (wf:page_module())).
+
 
 -ifdef(DO_ELEMENT_CLASSES).
 -define(ADD_ELEMENT_CLASS(NewClass, ExistingClass), [NewClass, ExistingClass]).

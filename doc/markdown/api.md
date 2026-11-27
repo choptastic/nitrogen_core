@@ -21,7 +21,6 @@
 - [Configuration](#configuration)
 - [Macros](#macros)
 
-
 <a name="live-page-updates"></a>
 
 ## Live Page Updates
@@ -965,23 +964,23 @@ Returns something like:
 
 ## Macros
 
-- <a name="wf_if"></a>`?WF_IF
+- <a name="wf_if"></a>`?WF_IF(Term, IfTrue, IfFalse)`
 
   This is a ternary `if`. Basically, it's just a convenience macro that roughly
   simulates this case statement:
 
   ```erlang
   case wf:to_bool(Term) of
-      false -> IfFalse;
+    false -> IfFalse;
     true -> IfTrue
   end.
   ```
 
-- <a name="wf_if"></a>`?WF_IF
+- <a name="wf_if"></a>`?WF_IF(Term, IfTrue)`
 
-  This is equivilant to `?WF_IF(Term, IfTrue, "")`
+  This is equivalent to `?WF_IF(Term, IfTrue, "")`
 
-- <a name="wf_safe"></a>`?WF_SAFE
+- <a name="wf_safe"></a>`?WF_SAFE(Term, Default)`
 
   This is effective just a wrapper around a `try-catch` block and is typically
   used to wrap simple conversion functions. Basically, if there is an error
@@ -992,27 +991,51 @@ Returns something like:
   keyword instead, but as of Erlang 26, this still needs to be enabled with
   compiler options.
 
-- <a name="wf_safe"></a>`?WF_SAFE
+- <a name="wf_safe"></a>`?WF_SAFE(Term)`
 
   This is equivilant to `?WF_SAFE(Term, undefined)`
 
-- <a name="wf_blank"></a>`?WF_BLANK
+- <a name="wf_blank"></a>`?WF_BLANK(Term)`
 
-- <a name="is_string"></a>`?IS_STRING
+  Returns `true` if `Term` is a "blank" term: `<<>>`, `""`, `[]`, `undefined`.
+  This is guard-safe.
 
-- <a name="wf_extend"></a>`?WF_EXTEND
+- <a name="wf_string"></a>`?WF_STRING(Term)`
 
-  This uses the [rekt](https://github.com/nitrogen/rekt) tool to extend a
+  Returns `true` if `Term` is a non-empty List where the first element is an
+  integer.
+
+- <a name="is_string"></a>`?IS_STRING(Term)`
+
+  AlIas for `?WF_STRING(Term)`
+
+- <a name="wf_extend"></a>`?WF_EXTEND(Term)`
+
+  This uses the [rekt](https://github.com/nitrogen/rekt) library to extend a
   Nitrogen element or action. For example, to create a new element called
   `#my_button` based on `#button` that adds a new attribute called `foo` that
   can be an atom, with a default value of `bar`:
 
   ```erlang
   ?WF_EXTEND(button, my_button, element_my_button, [{foo, bar, "atom()"}]).
+
   ```
+
+- <a name="wf_mod"></a> `?WF_MOD`
+
+  This module is a shortcut to `wf:page_module()`. The purpose is to provide an easy way to call a function on another page (typically `event()`). Example:
+
+  ```erlang
+  ?WF_MOD:event(Tag)
+  ```
+
+- <a name="wf_page"></a>`?WF_PAGE`
+
+  Alias to `?WF_MOD`.
 
 - `WF_LOG`
 
 - `DEBUG`
 
 - `PRINT`
+

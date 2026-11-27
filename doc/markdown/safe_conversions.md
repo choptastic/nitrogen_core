@@ -7,22 +7,22 @@ instead of raising when the value cannot be converted. Use them for user input,
 config values and anything else that arrives from outside the program.
 
 ```erlang
-%% Raises badarg when the value is not a number
-N = wf:to_integer(wf:q(quantity)).
+%% Raises badarg
+N = wf:to_integer("abc").
 
 %% Returns -1 instead
-N = wf:to_integer(wf:q(quantity), -1).
+N = wf:to_integer("abc", -1).
 ```
 
 ### The functions
 
-| function | returns |
-| --- | --- |
+| function                       | returns                  |
+| ------------------------------ | ------------------------ |
 | `wf:to_integer(Term, Default)` | an integer, or `Default` |
-| `wf:to_float(Term, Default)` | a float, or `Default` |
-| `wf:to_list(Term, Default)` | a string, or `Default` |
-| `wf:to_binary(Term, Default)` | a binary, or `Default` |
-| `wf:to_atom(Term, Default)` | an atom, or `Default` |
+| `wf:to_float(Term, Default)`   | a float, or `Default`    |
+| `wf:to_list(Term, Default)`    | a string, or `Default`   |
+| `wf:to_binary(Term, Default)`  | a binary, or `Default`   |
+| `wf:to_atom(Term, Default)`    | an atom, or `Default`    |
 
 Each is the one-argument function wrapped in `?WF_SAFE/2`, so behaviour on
 valid input is identical to the unsafe version.
@@ -50,7 +50,7 @@ wf:to_binary(345, <<>>)    %% <<"345">>
 Port = ?WF_SAFE(list_to_integer(os:getenv("PORT")), 8080),
 ```
 
-It catches *every* exception class (`throw`, `error`, `exit`), which is what
+It catches _every_ exception class (`throw`, `error`, `exit`), which is what
 you want for parsing input and not what you want around a computation whose
 failure should be visible.
 

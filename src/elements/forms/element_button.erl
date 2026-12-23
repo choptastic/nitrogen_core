@@ -41,10 +41,14 @@ render_element(Record) ->
 
     Text = wf:html_encode(Record#button.text, Record#button.html_encode), 
     Image = format_image(Record#button.image),
-    Body = case {Image,Record#button.body} of
-        {[], []} -> [];
-        {I, B} -> [I, B]
-    end,
+    Icon = format_icon(Record#button.icon),
+    Body = Record#button.body,
+    BlankBody = ?WF_BLANK(Body) andalso ?WF_BLANK(Image) andalso ?WF_BLANK(Icon),
+
+    %Body = case {Image,Record#button.body} of
+    %    {[], []} -> [];
+    %    {I, B} -> [I, B]
+    %end,
 
     UniversalAttributes = [
         {id, Record#button.html_id},
@@ -56,15 +60,15 @@ render_element(Record) ->
         ?WF_IF(Record#button.disabled, disabled)
     ],
 
-    case Body of
-        [] ->
+    case BlankBody of
+        true ->
             wf_tags:emit_tag(input, [
                 {type, button},
                 {value, Text}
                 | UniversalAttributes
             ]);
-        _ ->
-            wf_tags:emit_tag(button, [Body, Text], UniversalAttributes)
+        false ->
+            wf_tags:emit_tag(button, [Icon, Image, Body, Text], UniversalAttributes)
     end.
 
 wire_enter_clicks(Targetid, Triggerids) when is_list(Triggerids) ->
@@ -72,6 +76,13 @@ wire_enter_clicks(Targetid, Triggerids) when is_list(Triggerids) ->
 
 wire_enter_click(Targetid, Triggerid) ->
     wf:wire(Triggerid, #event{type=enterkey, actions=#click{target=Targetid}}).
+
+format_icon(X) when ?WF_BLANK(X) ->
+    "";
+format_icon(X) when is_atom(X); is_list(X); is_binary(X) ->
+    #icon{icon=X};
+format_icon(X) when is_tuple(X) ->
+    X.
 
 format_image(undefined) -> [];
 format_image([]) -> [];

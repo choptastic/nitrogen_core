@@ -37,14 +37,21 @@ render_field(Data, {Field, Label, Type}) ->
 render_field(Data, {Field, Label, Type, Opts}) ->
 	Value = get_value(Data, Field),
 	FieldClass = wrapper_class(Field),
+    LabelElement = label_element(Label),
 	#panel{class=[quickform_field_wrapper,'form-group', FieldClass],body=[
-		#label{text=Label},
+        LabelElement,
 		render_form_field(Field, Value, Type, Opts)
 	]};
 render_field(_, '-') ->
 	#hr{};
 render_field(_, Other) ->
 	Other.
+
+label_element(Label) when is_tuple(Label) ->
+    Label;
+label_element(Text) ->
+    #label{text=Text}.
+
 
 wrapper_class(Field) ->
 	<<"quickform_field_",(wf:to_binary(Field))/binary>>.

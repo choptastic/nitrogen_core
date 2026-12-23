@@ -55,7 +55,6 @@
 .tiptap_surface {
     padding: 10px 12px;
     min-height: 8em;
-    max-height: 32em;
     overflow-y: auto;
     cursor: text;
 }
@@ -63,6 +62,7 @@
 .tiptap_surface .tiptap_content {
     outline: none;
     min-height: 7em;
+    border:none;
 }
 
 .tiptap_surface .tiptap_content > *:first-child {

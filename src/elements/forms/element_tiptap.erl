@@ -65,7 +65,10 @@ render_element(Record) ->
         #panel{
             id = Id ++ "_editor",
             class = [tiptap, tiptap_class(Format), Record#tiptap.class],
-            style = Record#tiptap.style,
+            style = [
+                "height:", height(Record), ";",
+                Record#tiptap.style
+            ],
             title = Record#tiptap.title,
             role = Record#tiptap.role,
             aria = Record#tiptap.aria,
@@ -95,7 +98,7 @@ surface(Record, Id) ->
     #panel{
         id = Id ++ "_surface",
         class = tiptap_surface,
-        style = ["height:", height(Record), ";"],
+        %style = ["height:", height(Record), ";"],
         data_fields = [{tiptap_surface, true}]
     }.
 
@@ -174,10 +177,9 @@ raw_id(undefined, Default) ->
 raw_id("", Default) ->
     raw_id(Default, Default);
 raw_id(Id, _Default) ->
-    String = wf:to_list(Id),
-    case lists:prefix(".wfid_", String) of
-        true -> lists:nthtail(6, String);
-        false -> String
+    case wf:to_list(Id) of
+        ".wfid_" ++ S -> S;
+        S -> S
     end.
 
 tiptap_class(markdown) -> tiptap_markdown;

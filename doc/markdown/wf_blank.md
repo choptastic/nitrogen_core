@@ -28,23 +28,21 @@ render(Text) -> #p{text=Text}.
 
 ### What counts as blank
 
-| value | blank? |
-| --- | --- |
-| `undefined` | yes |
-| `""` | yes |
-| `<<>>` | yes |
-| `[]` | yes (it is `""`) |
-| `" "` | no - a space is a value |
-| `0` | no |
-| `false` | no |
-| `<<"x">>` | no |
+| value       | blank?                  |
+| ----------- | ----------------------- |
+| `undefined` | yes                     |
+| `""`        | yes                     |
+| `<<>>`      | yes                     |
+| `[]`        | yes (it is `""`)        |
+| `" "`       | no - a space is a value |
+| `0`         | no                      |
+| `false`     | no                      |
+| `<<"x">>`   | no                      |
 
 ### Notes
 
 - The comparison uses `==`, not `=:=`, so `0 == 0.0` style coercion applies to
   the values being compared; for these three cases that makes no difference.
-- Do not confuse it with `wf:is_blank/1` style helpers in other frameworks:
-  `?WF_BLANK` is a macro and is meant for guards and pattern-adjacent code.
 
 ### See Also
 

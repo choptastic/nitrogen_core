@@ -1,4 +1,4 @@
-%% Copyright 2024 Jesse Gumm
+%% Copyright 2024-2026 Jesse Gumm
 %% MIT LICENSE
 
 -module(wf_auto_attr).
@@ -44,7 +44,7 @@ transform_until_done(Elements, Form = {match, _Anno, _Left, Right}) ->
     %% Because we're doing a pattern match/bind, we don't want to do any munging of the left-side, so we'll leave it completly untouched.
     NewRight = transform_until_done(Elements, Right),
     setelement(4, Form, NewRight);
-    
+
 transform_until_done(Elements, Form = {record, Anno, RecordName, Attrs}) ->
     NewAttrs = case is_element_record(Elements, RecordName) of
         true ->
@@ -72,7 +72,7 @@ transform_attrs(Elements, RecAnno, RecordName, Attrs) when is_list(Attrs) ->
             {valid, GoodAttr} ->
                 {AccRecAttrs ++ [GoodAttr], AccHtmlAttr, HtmlAnno};
             {invalid, BadAttr} ->
-                % Add the invalid ones atr the end
+                % Add the invalid ones at the end
                 {AccRecAttrs, append_to_list(AccHtmlAttr, BadAttr), HtmlAnno};
             {attrs, OrigHtmlAttrs, NewHtmlAnno} ->
                 % The originally specified ones should be at the front
